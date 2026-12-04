@@ -10,8 +10,35 @@ permissions:
   id-token: write
 
 jobs:
-  publish-main:
+  publish:
     name: Publish main package
+    runs-on: ubuntu-latest
     permissions:
       id-token: write
-    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Set up Dart
+        uses: dart-lang/setup-dart@v1
+
+      - name: Sync pubspec version to tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          sed -i "s/^version: .*/version: $VERSION/" pubspec.yaml
+          grep '^version:' pubspec.yaml
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Publish dry-run
+        run: dart pub publish --dry-run
+
+      - name: Publish
+        run: dart pub publish -f
