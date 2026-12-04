@@ -1,468 +1,464 @@
-[![](https://img.shields.io/pub/publisher/flutter_custom_utils?label=From)](https://repadtech.com/)
-[![](https://img.shields.io/github/license/Essentialutils/flutter_custom_utils)](https://github.com/Essentialutils/flutter_custom_utils/blob/main/LICENSE)
-[![pub package](https://img.shields.io/pub/v/flutter_custom_utils.svg?logo=dart&logoColor=00b9fc)](https://pub.dev/packages/flutter_custom_utils)
-[![](https://img.shields.io/pub/points/flutter_custom_utils?logo=dart&logoColor=00b9fc)](https://pub.dev/packages/flutter_custom_utils)
-[![](https://img.shields.io/pub/popularity/flutter_custom_utils?logo=dart&logoColor=00b9fc)](https://pub.dev/packages/flutter_custom_utils)
-[![](https://img.shields.io/pub/likes/flutter_custom_utils?logo=dart&logoColor=00b9fc)](https://pub.dev/packages/flutter_custom_utils)
-[![](https://badgen.net/pub/flutter-platform/flutter_custom_utils)](https://pub.dev/packages/flutter_custom_utils)
+[![Publisher](https://img.shields.io/pub/publisher/flutter_custom_utils?label=From)](https://repadtech.com/)
+[![License](https://img.shields.io/github/license/Essentialutils/flutter_custom_utils)](https://github.com/Essentialutils/flutter_custom_utils/blob/main/LICENSE)
+[![Pub Version](https://img.shields.io/pub/v/flutter_custom_utils.svg?logo=dart&logoColor=00b9fc)](https://pub.dev/packages/flutter_custom_utils)
+[![Pub Points](https://img.shields.io/pub/points/flutter_custom_utils?logo=dart&logoColor=00b9fc)](https://pub.dev/packages/flutter_custom_utils)
+[![Popularity](https://img.shields.io/pub/popularity/flutter_custom_utils?logo=dart&logoColor=00b9fc)](https://pub.dev/packages/flutter_custom_utils)
+[![Likes](https://img.shields.io/pub/likes/flutter_custom_utils?logo=dart&logoColor=00b9fc)](https://pub.dev/packages/flutter_custom_utils)
+[![Platforms](https://badgen.net/pub/flutter-platform/flutter_custom_utils)](https://pub.dev/packages/flutter_custom_utils)
 
-> **Note:** This library seamlessly functions across all platforms, ensuring compatibility without any issues.
-
----
-
-[![utilities](https://img.shields.io/badge/=>-utilities-green?style=for-the-badge)]()
-
-1. Returns a URL for a placeholder image with the specified dimensions and colors.
-
-   ```dart
-   String url = getPlaceHolderImage(w: 200, h: 100, backgroundColor: "FF0000", textColor: "00FF00");
-   print(url); // Output: https://placehold.co/200x100/FF0000/00FF00.webp
-   ```
-
-1. Global Overlay Alert: This alert will remain at the top of the screen at all times until it is closed.
-
-   ```dart
-   cShowAlwaysOnTopAlert(
-        context: context,
-        title: "Alert",
-        message: "Testing...............",
-        ok: () {
-            cCloseAlwaysOnTopAlert();
-        },
-    );
-
-   ```
-
-1. Opens a file picker dialog allowing the user to select an image file, optionally crop it, and then perform actions based on user interaction.
-
-   ```dart
-   cPickAndCropImage(
-       context,
-       cropDisable: false,
-       aspectRatio: 1.7,
-       cancelButton: () {
-           setState(() {
-               croppedImg = null;
-           });
-           Navigator.of(context).pop();
-       },
-       okButton: (Uint8List data, String fileName) {
-           /// selected file name
-           debugPrint(fileName);
-           setState(() {
-               croppedImg = data;
-               /// Load image to ui using 'Image.memory(croppedImg)'
-           });
-           Navigator.of(context).pop();
-       },
-   ),
-   ```
-
-1. get device id in all available devices platform (**android**, **ios**, **windows**, **linux**, **mac**, **web**(get info details))
-
-   ```dart
-   final deviceId = await cGetDeviceId();
-   print(deviceId);
-   ```
-
-1. Takes a screenshot of a widget using a [**GlobalKey**] and returns it as a [**Uint8List**] (PNG image).
-
-   > The key must be attached to a `RepaintBoundary` that has already been painted.
-
-   ```dart
-   final key = GlobalKey();
-
-   RepaintBoundary(
-     key: key,
-     child: const Text('Capture me'),
-   );
-
-   // Later, after the widget has been painted:
-   final Uint8List image = await cTakePicture(key);
-   // Optional: control the resolution.
-   final Uint8List sharper = await cTakePicture(key, pixelRatio: 4);
-   ```
-
-1. flutter platform
-   > just call these functions anywhere
-   ```dart
-    cIsAndroid
-    cIsIOS
-    cIsLinux
-    cIsWindows
-    cIsMacOS
-    cIsWeb
-    cIsFuchsia
-   ```
-1. flutter url structure
-
-   > https://repad.dev/splash remove hash from url (https://repad.dev/#/splash)
-
-   ```dart
-   void main(){
-       // Here we set the URL strategy for our web app.
-       cSetPathUrl();
-       runApp(MyApp());
-   }
-   ```
+> **Note:** This library works seamlessly across all platforms (Android, iOS, Windows, Linux, macOS, Web, Fuchsia) with no additional configuration.
 
 ---
 
-[![for-GridView](https://img.shields.io/badge/for-GridView-green?style=for-the-badge)]()
+## Overview
 
-> Make a `responsive gridView` by using both `1 and 2`
+`flutter_custom_utils` is a comprehensive collection of Flutter and Dart utilities designed to reduce boilerplate in everyday development. It provides extensions and helpers for strings, colors, dates, grids, widgets, lists, device info, file picking, and more.
 
-> provide `discardSize` to minus size from calculation
+### Sub-packages
 
-1.  Based on your static design's `width`, calculate the responsive `grid item count`.
+| Package | Description |
+|---------|-------------|
+| [`flutter_custom_utils_pickers`](https://pub.dev/packages/flutter_custom_utils_pickers) | Image picking & cropping (depends on `file_picker`, `crop_image`) |
+| [`flutter_custom_utils_device_info`](https://pub.dev/packages/flutter_custom_utils_device_info) | Device ID & info (depends on `device_info_plus`) |
 
-    ```dart
-    crossAxisCount: cGetResCrossCountGrid(
-        context: context,
-        width: 180,
-    ),
-    ```
+---
 
-1.  For responsive grid item `aspect ratio`, it should be derived from your static design based on `height` and `width`.
+## Installation
 
-    ```dart
-    childAspectRatio: cGetResGridRatio(
-        context: context,
-        height: 165,
-        width: 180,
-    ),
-    ```
+```yaml
+dependencies:
+  flutter_custom_utils: ^0.5.0
+  # Optional sub-packages
+  flutter_custom_utils_pickers: ^0.5.0
+  flutter_custom_utils_device_info: ^0.5.0
+```
 
-1.  For normal grid `aspect ratio` > Having this aspect ratio will never break in larger or smaller devices
+---
 
-    ```dart
+## Quick Reference
+
+| Category | Key Features |
+|----------|--------------|
+| **Strings** | Casing, validation (email, phone, URL, numeric), currency, URL encoding, builders |
+| **Colors** | Hex ↔ Color conversion (supports `#rgb`, `#argb`, `#rrggbb`, `#aarrggbb`) |
+| **Dates & Time** | Formatting, aging (relative time), parsing, `TimeOfDay` ↔ String |
+| **Durations** | Readable constructors (`5.cSeconds`, `2.cDays`), delayed execution |
+| **Grids** | Responsive `crossAxisCount` & `childAspectRatio` with optional padding |
+| **Widgets** | Padding, margin, clipping, visibility, shadow, hero, alignment, sizing, banners |
+| **Context** | MediaQuery & Theme shortcuts (`context.cWidth`, `context.cTheme`, etc.) |
+| **Lists** | Random selection, safe first/firstWhere |
+| **Doubles** | Distance (m/km), Weight (g/kg), Discount percentage |
+| **IDs** | Snowflake IDs (sync/async), short unique IDs |
+| **Platform** | `cIsAndroid`, `cIsIOS`, `cIsWeb`, `cIsWindows`, `cIsMacOS`, `cIsLinux`, `cIsFuchsia` |
+| **URL Strategy** | `cSetPathUrl()` / `cSetHashUrl()` for web |
+| **Global Alert** | Always-on-top modal alerts |
+| **Click Wrapper** | `CClick` with hover, tap, double-tap, long-press |
+| **Logging** | `cLog()` — green console output |
+
+---
+
+## String Utilities
+
+```dart
+// Casing
+'hello world'.cToCapitalized;  // "Hello world"
+'hello world'.cToTitleCase;    // "Hello World"
+
+// Validation
+'text'.cIsLowerCase;
+'TEXT'.cIsAllCap;
+'12345'.cIsDigit;              // true
+'-12.5'.cIsNumeric;            // true
+'dev@example.com'.cIsEmail;    // true
+'text'.cIsAlphabetOnly;
+'9876543210'.cIsPhoneIND;      // 10-digit Indian mobile
+'https://example.com'.cIsURL;
+'+1 555 010 9999'.cIsPhoneNumber;
+
+// Boolean conversion
+'true'.cToBoolean;   // true
+'1'.cToBoolean;      // true
+'false'.cToBoolean;  // false
+'0'.cToBoolean;      // false
+
+// Currency
+'1000'.cToCurrencyIND;        // "₹ 1,000.00"
+'1000'.cToCurrency(symbol: '$'); // "$ 1,000.00"
+
+// Reversing & building
+'text'.cReverse;              // "txet"
+cBuildString((sb) => sb.write('hello')); // "hello"
+
+// URL encoding (application/x-www-form-urlencoded)
+cFormUrlEncode({'name': 'Jane Doe', 'city': 'New York'});
+// "name=Jane+Doe&city=New+York"
+```
+
+---
+
+## Color Utilities
+
+```dart
+// Color → Hex
+const color = Color(0xFF42A5F5);
+color.cToHex();                    // "#42a5f5"
+color.cToHex(withAlpha: true);     // "#ff42a5f5"
+color.cToHex(leadingHashSign: false); // "42a5f5"
+
+// Hex → Color
+'#42A5F5'.cToColor();    // Color(0xFF42A5F5)
+'#FF42A5F5'.cToColor();  // Color(0xFF42A5F5)
+'#abc'.cToColor();       // Color(0xFFAABBCC)
+'0xFF42A5F5'.cToColor(); // Color(0xFF42A5F5)
+```
+
+---
+
+## Date & Time Utilities
+
+```dart
+// DateTime formatting
+final date = DateTime(2023, 9, 13);
+date.cGetFormattedDate();                    // "13/09/2023"
+date.cGetFormattedDate(format: 'MM-dd-yyyy'); // "09-13-2023"
+'2023-09-13'.cGetFormattedDate(format: 'MMMM d, y'); // "September 13, 2023"
+
+// DateTime → aging (relative time)
+DateTime.now().subtract(Duration(days: 2)).cDateToAging(); // "2 days ago"
+DateTime.now().subtract(Duration(days: 45)).cDateToAging(); // "1 month ago"
+
+// String → DateTime
+'2023-09-26 14:30:00'.cGetDateFromString(); // DateTime?
+
+// Combine date + time
+final date = DateTime(2023, 9, 13);
+final time = TimeOfDay(hour: 15, minute: 30);
+date.cApplied(time); // 2023-09-13 15:30:00.000
+
+// TimeOfDay ↔ String
+TimeOfDay(hour: 14, minute: 30).cTimeOfDayToString(); // "2:30 PM"
+'2:30 PM'.cToTimeOfDay(); // TimeOfDay?
+```
+
+---
+
+## Duration Utilities
+
+```dart
+// Readable duration constructors
+500.cMilliseconds;
+5.cSeconds;
+10.cMinutes;
+2.cHours;
+3.cDays;
+
+// Delayed execution
+2.cSeconds.cDelay(() => print('after 2s'));
+Duration(seconds: 3).cDelay(() => print('after 3s'));
+
+// Chaining
+2.cSeconds.cDelay(() {
+  1.cSeconds.cDelay(() => print('nested'));
+});
+```
+
+---
+
+## Grid Utilities
+
+```dart
+// Responsive crossAxisCount (columns fit at least `width`)
+GridView.count(
+  crossAxisCount: cGetResCrossCountGrid(context: context, width: 180),
+  children: ...
+);
+
+// Responsive childAspectRatio (derived from design height/width)
+GridView.count(
+  crossAxisCount: cGetResCrossCountGrid(context: context, width: 180),
+  childAspectRatio: cGetResGridRatio(context: context, height: 165, width: 180),
+  children: ...
+);
+
+// Fixed crossAxisCount with responsive aspect ratio
+GridView.count(
+  crossAxisCount: 2,
+  childAspectRatio: cGetGridRatio(
+    context: context,
     crossAxisCount: 2,
-    childAspectRatio: cGetGridRatio(
-        crossAxisCount: 2,
-        context: context,
-        height: 165,
-        width: 180,
-    ),
-    ```
+    height: 165,
+    width: 180,
+  ),
+  children: ...
+);
 
-    > `crossAxisCount` and `height` determine the ratio. `width` is retained for backwards compatibility and no longer affects the result.
-
----
-
-[![for-GridView](https://img.shields.io/badge/for-application/x_www_form_urlencoded-green?style=for-the-badge)]()
-
-```dart
-final body = cFormUrlEncode({'name': 'Jane Doe', 'city': 'New York'});
-print(body); // name=Jane+Doe&city=New+York
+// Optional: discardSize for horizontal padding/chrome
+cGetResCrossCountGrid(context: context, width: 180, discardSize: 32);
 ```
 
 ---
 
-[![for-duration, delay](https://img.shields.io/badge/for-duration,_delay-green?style=for-the-badge)]()
-
-1. For duration and delay
-
-   ```dart
-       void splash() {
-           // cDays, cHours, cMinutes, cSeconds, cMilliseconds
-           2.cSeconds.cDelay(() {
-               // code here
-           });
-
-           // given number in seconds
-           3.cDelay(() {
-               // code here
-           });
-       }
-   ```
-
----
-
-[![for-date time](https://img.shields.io/badge/for-Date_time-green?style=for-the-badge)]()
-
-1. An extension for nullable [`TimeOfDay`] objects, providing a method to convert them to a formatted string in AM/PM format or display 'Invalid date' if the [`TimeOfDay`] object is null.
-
-   > cTimeOfDayToString()
-
-   ```dart
-   TimeOfDay? timeOfDay = TimeOfDay(hour: 14, minute: 30);
-   String formattedTime = timeOfDay.cTimeOfDayToString();
-   print(formattedTime); // Output: "2:30 PM"
-
-   timeOfDay = null;
-   formattedTime = timeOfDay.cTimeOfDayToString();
-   print(formattedTime); // Output: "Invalid date"
-   ```
-
-1. This method attempts to parse the input string in both 12-hour and 24-hour time formats and returns a [`TimeOfDay`] object if parsing is successful, or null if the string cannot be parsed as a valid time.
-
-   > cToTimeOfDay()
-
-   ```dart
-   String timeString = "2:30 PM";
-   TimeOfDay? timeOfDay = timeString.cToTimeOfDay();
-
-   if (timeOfDay != null) {
-       print("Parsed time: $timeOfDay");
-   } else {
-       print("Invalid time format");
-   }
-   ```
-
-1. This method combines the date part of the current [`DateTime`] instance with the hour and minute components from the provided [`time`].
-
-   > cApplied()
-
-   ```dart
-   final date = DateTime(2023, 9, 13);
-   final time = const TimeOfDay(hour: 15, minute: 30);
-   final combinedDateTime = date.cApplied(time);
-   print(combinedDateTime); // 2023-09-13 15:30:00.000
-   ```
-
-1. Optionally, you can provide a custom [`format`] string to specify the desired date format. If [`format`] is not provided, the default format `dd/MM/yyyy` will be used.
-
-   > cGetFormattedDate()
-
-   ```dart
-   final date = DateTime(2023, 9, 13);
-   final formattedDate = date.cGetFormattedDate(format: 'MM-dd-yyyy');
-   print(formattedDate); // 09-13-2023
-   ```
-
-   ### OR
-
-   ```dart
-   String date = '2023-09-13';
-   String formattedDate = date.cGetFormattedDate(format: 'MMMM d, y');
-   // Result: 'September 13, 2023'
-   ```
-
-1. This method calculates the difference between the current [`DateTime`] instance and the current date and time and provides an aging description.
-
-   > cDateToAging()
-
-   ```dart
-   final pastDate = DateTime.now().subtract(const Duration(days: 2));
-   final agingString = pastDate.cDateToAging();
-   print(agingString); // "2 days ago"
-   ```
-
-   ### OR
-
-   ```dart
-   final date = DateTime.now().subtract(const Duration(days: 45));
-   final agingDescription = date.toIso8601String().cDateToAging();
-   // Result: '1 month ago'
-   ```
-
-1. Converts a string representation of a date and time into a [`DateTime`] object.
-
-   > cGetDateFromString()
-
-   ```Dart
-   // Example date and time string
-   String dateString = "2023-09-26 14:30:00";
-   // Attempt to parse the date string into a DateTime object
-   DateTime? dateTime = dateString.cGetDateFromString();
-   // Check if parsing was successful
-   if (dateTime != null) {
-    print("Parsed DateTime: $dateTime");
-   } else {
-    print("Failed to parse the string as DateTime.");
-   }
-   ```
-
----
-
-[![for-MediaQuery](https://img.shields.io/badge/for-MediaQuery-green?style=for-the-badge)]()
-
-1. Get the MediaQuery
+## Widget Extensions
 
 ```dart
-context.cIsTablet
-context.cSize    // getSize(context)
-context.cMQuery  // mQuery(context)
-context.cWidth
-context.cHeight
-context.cTheme
-context.cIsDarkMode
-context.cIconColor
-context.cTextTheme
-context.cOrient   // orientation
-context.cIsLand   // landscape
-context.cIsPort   // portrait
-context.cDevicePixelRatio
+// Padding
+Text('data').cPadAll(10);
+Text('data').cPadSymmetric(h: 10, v: 5);
+Text('data').cPadOnly(l: 10, t: 5, r: 10, b: 5);
+Text('data').cPadZero;
+
+// Margin
+Text('data').cMargAll(10);
+Text('data').cMargSymmetric(h: 10, v: 5);
+Text('data').cMargOnly(l: 10, t: 5);
+Text('data').cMargZero;
+
+// ClipRRect
+Container().cClipAll(10);
+Container().cClipHorizontal(l: 10, r: 10);
+Container().cClipVertical(t: 10, b: 10);
+Container().cClipOnly(tl: 10, tr: 10, bl: 10, br: 10);
+
+// Sliver
+Text('data').cToSliver;
+
+// Visibility & Effects
+Text('data').cVisible(true);
+Text('data').cOpacity(0.3);
+Text('data').cAbsorb(true);
+Text('data').cShadow(elevation: 4, color: Colors.black26);
+Text('data').cHero('hero-tag');
+Text('data').cSizedBox(100, 100); // height, width
+
+// Alignment & Positioning
+Text('data').cToCenter;
+Text('data').cAlignment(Alignment.topCenter);
+Text('data').cPosition(l: 10, r: 10, t: 10, b: 10); // inside Stack
+Text('data').cExpanded(2); // inside Row/Column
+
+// PreferredSize & AspectRatio
+Text('data').cPreferSize(50);
+Text('data').cAspectRatio(16/9);
+
+// Banner
+Widget bannerWidget = myWidget.cBanner(
+  disable: false,
+  location: BannerLocation.topStart,
+  message: 'NEW',
+  color: Colors.red,
+  radius: 8,
+);
 ```
 
 ---
 
-[![more-Utils](https://img.shields.io/badge/more-Utils-green?style=for-the-badge)]()
+## Context Extensions (MediaQuery & Theme)
 
-1. String extensions
-
-   ```dart
-   'hello world'.cToCapitalized // "Hello world" (first character only)
-   'hello world'.cToTitleCase   // "Hello World" (every word)
-   'text'.cIsLowerCase
-   'text'.cIsAllCap
-   'text'.cReverse              // "txet"
-   '12345'.cIsDigit             // true: digits only
-   '-12.5'.cIsNumeric           // true: integers and doubles
-   'dev@example.com'.cIsEmail
-   'text'.cIsAlphabetOnly
-   '9876543210'.cIsPhoneIND     // 10 digits, starting with 6-9
-   'https://example.com'.cIsURL
-   '+1 555 010 9999'.cIsPhoneNumber
-   'true'.cToBoolean            // also '1', 'false', '0'; throws on invalid input
-   '1000'.cToCurrencyIND        // ₹ 1,000.00
-   '1000'.cToCurrency()         // ₹ 1,000
-   1500.0.cToDistance           // "1.50 km"
-   750.0.cToDistance            // "750 m"
-   1500.0.cToWeight             // "1.5 kg"
-   750.0.cToWeight              // "750.0 g"
-   ```
-
-1. `cGetOffer()`
-   ```dart
-   final offer = cGetOffer(offerPrice: 90, ordinalPrice: 100); // "10 %"
-   final rounded = cGetOffer(
-     offerPrice: 20,
-     ordinalPrice: 60,
-     round: true,
-   ); // "67 %"
-   ```
-1. `cBuildString()`
-   ```dart
-   final word = cBuildString((sb) {
-     for (var i = 0; i < 10; i++) {
-       sb.write(i);
-     }
-   }); // 0123456789
-   ```
+```dart
+context.cSize;        // MediaQuery.size
+context.cMQuery;      // MediaQueryData
+context.cWidth;       // screen width
+context.cHeight;      // screen height
+context.cTheme;       // ThemeData
+context.cIsDarkMode;  // bool
+context.cIconColor;   // Color?
+context.cTextTheme;   // TextTheme
+context.cOrient;      // Orientation
+context.cIsLand;      // bool
+context.cIsPort;      // bool
+context.cDevicePixelRatio; // double
+context.cIsTablet;    // bool (shortestSide > 600)
+```
 
 ---
 
-[![for-list](https://img.shields.io/badge/for-List-green?style=for-the-badge)]()
+## List Utilities
 
-1. Get Random item from list
+```dart
+// Random item (null if empty)
+['a', 'b', 'c'].cRandomSelect;
 
-   ```dart
-   ['aa', 'bb', 'cc', 'dd'].cRandomSelect.toString()
-   ```
-
-1. Get first item from list (if list is empty then result will be null)
-   ```dart
-   ['aa', 'bb', 'cc', 'dd'].cFirst // 'aa'
-   ['aa', 'bb', 'cc', 'dd'].cFirstWhere((e) => e == 'cc') // 'cc'
-   ```
+// Safe first / firstWhere (null if empty or not found)
+['a', 'b', 'c'].cFirst;                    // 'a'
+[].cFirst;                                 // null
+['a', 'b', 'c'].cFirstWhere((e) => e == 'b'); // 'b'
+```
 
 ---
 
-[![for-color](https://img.shields.io/badge/for-color-green?style=for-the-badge)]()
+## Double Utilities
 
-1.  This extension provides a method to convert a Flutter `Color` object to its lowercase hexadecimal representation. The default result is a six-digit `#rrggbb` string; pass `withAlpha` to include the alpha channel and `leadingHashSign` to control the `#` prefix.
+```dart
+// Distance (meters → "m" or "km")
+1500.0.cToDistance; // "1.5 km"
+750.0.cToDistance;  // "750 m"
 
-    ```dart
-    final color = Color(0xFF42A5F5);
-    final hexString = color.cToHex(); // "#42a5f5"
-    final withAlpha = color.cToHex(withAlpha: true); // "#ff42a5f5"
-    final noHash = color.cToHex(leadingHashSign: false); // "42a5f5"
-    ```
+// Weight (grams → "g" or "kg")
+1500.0.cToWeight; // "1.5 kg"
+750.0.cToWeight;  // "750 g"
 
-1.  This extension provides a method to convert a hexadecimal color code represented as a String into a Flutter `Color` object. It accepts `#rgb`, `#argb`, `#rrggbb`, and `#aarrggbb` values, with or without the leading `#` (a `0x` prefix is also accepted). Six-digit values are treated as fully opaque, and invalid input throws a `FormatException`.
-
-    ```dart
-    '#42A5F5'.cToColor();    // Color(0xFF42A5F5)
-    '#FF42A5F5'.cToColor();  // Color(0xFF42A5F5)
-    '#abc'.cToColor();       // Color(0xFFAABBCC)
-    '0xFF42A5F5'.cToColor(); // Color(0xFF42A5F5)
-    ```
+// Discount percentage
+cGetOffer(offerPrice: 90, ordinalPrice: 100);        // "10 %"
+cGetOffer(offerPrice: 20, ordinalPrice: 60, round: true); // "67 %"
+```
 
 ---
 
-[![for-widget](https://img.shields.io/badge/for-widget-green?style=for-the-badge)]()
+## ID Generation
 
-1. A customizable widget that wraps its child with hover and tap functionality.
+```dart
+final id = ID(machineId: 1); // machineId: 0-31
 
-   ```dart
-   CClick(
-    onTap: () => print('Tapped!'),
-    onHover: (isHovering) => print('Hover state: $isHovering'),
-    child: Container(
-        width: 100,
-        height: 100,
-        color: Colors.blue,
-        child: Center(child: Text('Click me')),
-    ),
-   )
-   ```
+// Snowflake IDs (unique, time-ordered, 64-bit)
+id.getSnowflakeID();          // sync, throws if >4096/ms
+await id.getSnowflakeIDAsync(); // async, waits for next ms
 
-1. Allows you to handle `(padding/margin)`
-
-   ```dart
-   Text('data').cPadZero // cMargZero
-   Text('data').cPadAll(10) // cMargAll
-   Text('data').cPadOnly(l: 10, r: 10, t: 10, b: 10,) // cMargOnly
-   Text('data').cPadSymmetric(h: 10, v: 10,), // cMargSymmetric
-   ```
-
-1. Allows you to handle `ClipRRect`
-
-   ```dart
-   Container().cClipAll(10)
-   Container().cClipHorizontal(l:10, r:10,)
-   Container().cClipVertical(t:10, b:10,)
-   Container().cClipOnly(tl: 10, tr: 10, bl: 10, br: 10,)
-   ```
-
-1. Allows you to insert widgets inside a `CustomScrollView`
-   ```dart
-   Text('data').cToSliver
-   ```
-1. More widgets
-   ```dart
-   Text('data').cVisible(true)
-   Text('data').cOpacity(0.3)
-   Text('data').cAbsorb(true)
-   Text('data').cShadow(elevation: 4, color: Colors.black26)
-   Text('data').cHero('hero-tag')
-   Text('data').cSizedBox(10, 10) // (height, width)
-   ```
-1. Allows you to handle Alignment
-   ```dart
-   Text('data').cAlignment(Alignment.topCenter)
-   Text('data').cPosition(l: 10, r: 10, t: 10, b: 10) // inside a Stack
-   Text('data').cToCenter
-   Text('data').cExpanded(2) // inside a Row or Column
-   ```
-1. For PreferredSize
-   ```dart
-   Text('data').cPreferSize(20)
-   Text('data').cAspectRatio(1.2)
-   ```
-1. A set of extensions on the base [Widget] class to add custom banner functionality.
-
-   ```dart
-   Widget myWidget = ...;
-   Widget bannerWidget = myWidget.cBanner(
-       disable: false,
-       location: BannerLocation.topStart,
-       message: 'Custom Banner',
-       color: Colors.red
-   );
-   ```
-
-## Contributers
-
-- Nasif A ( Developer )
-- Abdulla Ramees PK ( Developer )
-- Fasna sherin P ( Developer )
-- Sharun MP ( Developer )
-- Shimna AO ( Developer )
-- Nashwa K ( Developer )
-- Sharafas OM ( Maintainer and Publisher )
+// Short random IDs
+id.getUniqueID(8);     // e.g. "m3k9x2ab" (with timestamp)
+id.getUniqueID(8, false); // e.g. "x2ab1z4f" (no timestamp)
+```
 
 ---
 
-![Alt](https://repobeats.axiom.co/api/embed/2101af02ba767cc668c359f4f1167731c55e3e87.svg "Activity graph")
+## Platform Detection
+
+```dart
+// Available everywhere — constants resolved at compile time
+cIsAndroid;
+cIsIOS;
+cIsLinux;
+cIsWindows;
+cIsMacOS;
+cIsWeb;
+cIsFuchsia;
+```
+
+---
+
+## Web URL Strategy
+
+```dart
+void main() {
+  // Remove hash from URL: https://repad.dev/#/splash → https://repad.dev/splash
+  cSetPathUrl();
+  // Or use hash strategy explicitly
+  // cSetHashUrl();
+  runApp(MyApp());
+}
+```
+
+---
+
+## Global Overlay Alert
+
+```dart
+// Shows a modal alert that stays on top until dismissed
+cShowAlwaysOnTopAlert(
+  context: context,
+  title: 'Alert',
+  message: 'Something important!',
+  ok: () => cCloseAlwaysOnTopAlert(),
+  okText: 'OK',
+  cancel: () => cCloseAlwaysOnTopAlert(),
+  cancelText: 'Cancel',
+  width: 400, // max width (responsive on tablets)
+);
+
+// Dismiss programmatically
+cCloseAlwaysOnTopAlert();
+```
+
+---
+
+## Click Wrapper (`CClick`)
+
+```dart
+CClick(
+  onTap: () => print('Tapped!'),
+  onDoubleTap: () => print('Double tapped!'),
+  onLongPress: () => print('Long pressed!'),
+  onHover: (isHovering) => print('Hover: $isHovering'),
+  cursor: SystemMouseCursors.click,
+  child: Container(
+    width: 100,
+    height: 100,
+    color: Colors.blue,
+    child: Center(child: Text('Click me')),
+  ),
+)
+```
+
+---
+
+## Logging
+
+```dart
+cLog('This appears in green in VS Code console');
+// Optional custom tag
+cLog('Custom tag', n: 'my-tag');
+```
+
+---
+
+## Sub-package: `flutter_custom_utils_pickers`
+
+```dart
+import 'package:flutter_custom_utils_pickers/flutter_custom_utils_pickers.dart';
+
+await cPickAndCropImage(
+  context,
+  cropDisable: false,
+  aspectRatio: 1.7,
+  allowedExtensions: ['png', 'jpg', 'jpeg', 'webp'],
+  maxFileSizeInBytes: 5 * 1024 * 1024, // 5 MB
+  maxImageDimension: 4096,
+  okButton: (Uint8List data, String fileName) {
+    setState(() => croppedImg = data);
+    Navigator.pop(context);
+  },
+  cancelButton: () => Navigator.pop(context),
+  errors: (msg) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg))),
+);
+```
+
+---
+
+## Sub-package: `flutter_custom_utils_device_info`
+
+```dart
+import 'package:flutter_custom_utils_device_info/flutter_custom_utils_device_info.dart';
+
+final deviceId = await cGetDeviceId();
+// Android: Settings.Secure.ANDROID_ID
+// iOS: identifierForVendor
+// Windows: deviceId
+// Linux: machine-id
+// macOS: systemGUID
+// Web: vendor + userAgent + hardwareConcurrency
+```
+
+---
+
+## Deprecated APIs
+
+The following are kept for backward compatibility but will be removed in a future major version. Use the replacements shown.
+
+| Deprecated | Replacement |
+|------------|-------------|
+| `getResCrossCountGrid` | `cGetResCrossCountGrid` |
+| `getResGridRatio` | `cGetResGridRatio` |
+| `getGridRatio` | `cGetGridRatio` |
+| `buildString` | `cBuildString` |
+| `CHColor.fromHex` | `'#hex'.cToColor()` |
+| `CHColor.toHex` | `color.cToHex()` |
+| `getDeviceId` | `cGetDeviceId` |
+
+---
+
+## License
+
+[MIT](https://github.com/Essentialutils/flutter_custom_utils/blob/main/LICENSE)
+
+---
+
+![Repobeats](https://repobeats.axiom.co/api/embed/2101af02ba767cc668c359f4f1167731c55e3e87.svg)
