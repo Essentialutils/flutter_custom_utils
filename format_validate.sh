@@ -3,6 +3,9 @@
 
 set -e
 
+echo "Step 0: Normalizing line endings to LF..."
+find . -name "*.dart" -not -path "./.dart_tool/*" -not -path "./build/*" -exec sh -c 'sed -i "s/\r$//" "$1"' _ {} \;
+
 echo "Step 1: Auto-fixing formatting..."
 dart format --output=none \
   lib test \
