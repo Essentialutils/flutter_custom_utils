@@ -239,8 +239,8 @@ extension CustomWidgetVisibility on Widget {
     BoxShape shape = BoxShape.rectangle,
     Clip clipBehavior = Clip.none,
     BorderRadius? borderRadius,
-    double elevation = 0.0,
-    Color color = Colors.transparent,
+    double elevation = 4.0,
+    Color color = Colors.black26,
   }) =>
       PhysicalModel(
         shape: shape,
@@ -354,7 +354,7 @@ extension CustomWidgetBanner on Widget {
   ///
   /// If [disable] is true, the original widget is returned unchanged.
   /// Otherwise, a [Banner] widget is added with the specified [location], [message],
-  /// [color], and optional [crop] parameters.
+  /// [color], and optional [radius] parameters.
   ///
   /// Example:
   ///
@@ -372,7 +372,7 @@ extension CustomWidgetBanner on Widget {
     required BannerLocation location,
     required String message,
     required Color color,
-    double crop = 0,
+    double radius = 0,
   }) =>
       disable
           ? this
@@ -381,5 +381,5 @@ extension CustomWidgetBanner on Widget {
               location: location,
               color: color,
               child: this,
-            ).cClipAll(crop);
+            ).cClipAll(radius);
 }

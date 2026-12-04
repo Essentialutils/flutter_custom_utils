@@ -61,18 +61,26 @@
 1. get device id in all available devices platform (**android**, **ios**, **windows**, **linux**, **mac**, **web**(get info details))
 
    ```dart
-    await cGetDeviceId()
+   final deviceId = await cGetDeviceId();
+   print(deviceId);
    ```
 
 1. Takes a screenshot of a widget using a [**GlobalKey**] and returns it as a [**Uint8List**] (PNG image).
 
+   > The key must be attached to a `RepaintBoundary` that has already been painted.
+
    ```dart
-    cTakePicture(GlobalKey);
-    // wrap with RepaintBoundary then use key to create image
-    RepaintBoundary(
-        key: GlobalKey,
-        child:Text('data'),
-    )
+   final key = GlobalKey();
+
+   RepaintBoundary(
+     key: key,
+     child: const Text('Capture me'),
+   );
+
+   // Later, after the widget has been painted:
+   final Uint8List image = await cTakePicture(key);
+   // Optional: control the resolution.
+   final Uint8List sharper = await cTakePicture(key, pixelRatio: 4);
    ```
 
 1. flutter platform
@@ -137,14 +145,15 @@
     ),
     ```
 
-    > Your provided `height` and `width` determine how it works
+    > `crossAxisCount` and `height` determine the ratio. `width` is retained for backwards compatibility and no longer affects the result.
 
 ---
 
 [![for-GridView](https://img.shields.io/badge/for-application/x_www_form_urlencoded-green?style=for-the-badge)]()
 
 ```dart
-    cFormUrlEncode({'':''});
+final body = cFormUrlEncode({'name': 'Jane Doe', 'city': 'New York'});
+print(body); // name=Jane+Doe&city=New+York
 ```
 
 ---
@@ -205,10 +214,10 @@
    > cApplied()
 
    ```dart
-   final date = DateTime.now();
-   final time = TimeOfDay(hour: 15, minute: 30);
+   final date = DateTime(2023, 9, 13);
+   final time = const TimeOfDay(hour: 15, minute: 30);
    final combinedDateTime = date.cApplied(time);
-   print(combinedDateTime); // Output: 2023-09-15:30:00.000
+   print(combinedDateTime); // 2023-09-13 15:30:00.000
    ```
 
 1. Optionally, you can provide a custom [`format`] string to specify the desired date format. If [`format`] is not provided, the default format `dd/MM/yyyy` will be used.
@@ -216,9 +225,9 @@
    > cGetFormattedDate()
 
    ```dart
-   final date = DateTime.now();
+   final date = DateTime(2023, 9, 13);
    final formattedDate = date.cGetFormattedDate(format: 'MM-dd-yyyy');
-   print(formattedDate); // Output: 09-13-2023
+   print(formattedDate); // 09-13-2023
    ```
 
    ### OR
@@ -234,16 +243,16 @@
    > cDateToAging()
 
    ```dart
-   final pastDate = DateTime(2022, 3, 10);
+   final pastDate = DateTime.now().subtract(const Duration(days: 2));
    final agingString = pastDate.cDateToAging();
-   print(agingString); // Output: "1 year ago"
+   print(agingString); // "2 days ago"
    ```
 
    ### OR
 
    ```dart
-   String date = '2023-08-01T12:34:56';
-   String agingDescription = date.cDateToAging();
+   final date = DateTime.now().subtract(const Duration(days: 45));
+   final agingDescription = date.toIso8601String().cDateToAging();
    // Result: '1 month ago'
    ```
 
@@ -290,38 +299,46 @@ context.cDevicePixelRatio
 
 [![more-Utils](https://img.shields.io/badge/more-Utils-green?style=for-the-badge)]()
 
-1. utils
+1. String extensions
 
    ```dart
-   'text'.cToCapitalized
-   'text'.cToTitleCase
+   'hello world'.cToCapitalized // "Hello world" (first character only)
+   'hello world'.cToTitleCase   // "Hello World" (every word)
    'text'.cIsLowerCase
    'text'.cIsAllCap
-   'text'.cReverse
-   'text'.cIsDigit
-   'text'.cIsEmail
+   'text'.cReverse              // "txet"
+   '12345'.cIsDigit             // true: digits only
+   '-12.5'.cIsNumeric           // true: integers and doubles
+   'dev@example.com'.cIsEmail
    'text'.cIsAlphabetOnly
-   'text'.cIsPhoneIND
-   'text'.cIsURL
-   'text'.cIsPhoneNumber
-   'true'.cToBoolean  // 0,1 also available
-   '1000'.cToCurrencyIND // ₹ 1,000.00
-   '1000'.cToCurrency() // ₹ 1,000
-    000.0.cToDistance  // (00 km, 00 m available)
-    000.0.cToWeight  // (00 g, 00 kg available)
+   '9876543210'.cIsPhoneIND     // 10 digits, starting with 6-9
+   'https://example.com'.cIsURL
+   '+1 555 010 9999'.cIsPhoneNumber
+   'true'.cToBoolean            // also '1', 'false', '0'; throws on invalid input
+   '1000'.cToCurrencyIND        // ₹ 1,000.00
+   '1000'.cToCurrency()         // ₹ 1,000
+   1500.0.cToDistance           // "1.50 km"
+   750.0.cToDistance            // "750 m"
+   1500.0.cToWeight             // "1.5 kg"
+   750.0.cToWeight              // "750.0 g"
    ```
 
-1. cGetOffer()
+1. `cGetOffer()`
    ```dart
-    String offer = cGetOffer(offerPrice: 90,ordinalPrice: 100); // 10 %
+   final offer = cGetOffer(offerPrice: 90, ordinalPrice: 100); // "10 %"
+   final rounded = cGetOffer(
+     offerPrice: 20,
+     ordinalPrice: 60,
+     round: true,
+   ); // "67 %"
    ```
-1. buildString()
+1. `cBuildString()`
    ```dart
-    final word = cBuildString((sb) {
-        for (var i = 0; i < 10; i++) {
-            sb.write(i);
-        }
-    });  // 0123456789
+   final word = cBuildString((sb) {
+     for (var i = 0; i < 10; i++) {
+       sb.write(i);
+     }
+   }); // 0123456789
    ```
 
 ---
@@ -336,26 +353,30 @@ context.cDevicePixelRatio
 
 1. Get first item from list (if list is empty then result will be null)
    ```dart
-   ['aa', 'bb', 'cc', 'dd'].cFirst
-   ['aa', 'bb', 'cc', 'dd'].cFirstWhere((e)=>(type your condition here)))
+   ['aa', 'bb', 'cc', 'dd'].cFirst // 'aa'
+   ['aa', 'bb', 'cc', 'dd'].cFirstWhere((e) => e == 'cc') // 'cc'
    ```
 
 ---
 
 [![for-color](https://img.shields.io/badge/for-color-green?style=for-the-badge)]()
 
-1.  This extension provides a method to convert a Flutter `Color` object to its hexadecimal representation with an optional leading hash sign. The resulting hexadecimal string includes the alpha, red, green, and blue components of the color.
+1.  This extension provides a method to convert a Flutter `Color` object to its lowercase hexadecimal representation. The default result is a six-digit `#rrggbb` string; pass `withAlpha` to include the alpha channel and `leadingHashSign` to control the `#` prefix.
 
     ```dart
     final color = Color(0xFF42A5F5);
-    final hexString = color.cToHex(); // Returns: "#FF42A5F5"
+    final hexString = color.cToHex(); // "#42a5f5"
+    final withAlpha = color.cToHex(withAlpha: true); // "#ff42a5f5"
+    final noHash = color.cToHex(leadingHashSign: false); // "42a5f5"
     ```
 
-1.  This extension provides a method to convert a hexadecimal color code represented as a String into a Flutter `Color` object. The color code can optionally include a leading hash sign ('#'). If the input color code has 6 or 7 characters (with or without the hash sign), the method will assume it represents a color with an alpha component and append 'ff' to the color code to make it fully opaque.
+1.  This extension provides a method to convert a hexadecimal color code represented as a String into a Flutter `Color` object. It accepts `#rgb`, `#argb`, `#rrggbb`, and `#aarrggbb` values, with or without the leading `#` (a `0x` prefix is also accepted). Six-digit values are treated as fully opaque, and invalid input throws a `FormatException`.
 
     ```dart
-    final colorCode = '#FF42A5F5';
-    final color = colorCode.cToColor(); // Returns: Color(0xFF42A5F5)
+    '#42A5F5'.cToColor();    // Color(0xFF42A5F5)
+    '#FF42A5F5'.cToColor();  // Color(0xFF42A5F5)
+    '#abc'.cToColor();       // Color(0xFFAABBCC)
+    '0xFF42A5F5'.cToColor(); // Color(0xFF42A5F5)
     ```
 
 ---
@@ -404,16 +425,16 @@ context.cDevicePixelRatio
    Text('data').cVisible(true)
    Text('data').cOpacity(0.3)
    Text('data').cAbsorb(true)
-   Text('data').cShadow()
-   Text('data').cHero(tag)
-   Text('data').cSizedBox(h:10,w:10)
+   Text('data').cShadow(elevation: 4, color: Colors.black26)
+   Text('data').cHero('hero-tag')
+   Text('data').cSizedBox(10, 10) // (height, width)
    ```
 1. Allows you to handle Alignment
    ```dart
    Text('data').cAlignment(Alignment.topCenter)
-   Text('data').cPosition(l: 10, r: 10, t: 10, b: 10,)
+   Text('data').cPosition(l: 10, r: 10, t: 10, b: 10) // inside a Stack
    Text('data').cToCenter
-   Text('data').cExpand(2)
+   Text('data').cExpanded(2) // inside a Row or Column
    ```
 1. For PreferredSize
    ```dart

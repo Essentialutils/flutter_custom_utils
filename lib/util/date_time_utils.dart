@@ -48,6 +48,7 @@ extension DateTimeExtension on DateTime {
   ///
   /// This method calculates the difference between the current [DateTime]
   /// instance and the current date and time and provides an aging description.
+  /// Future dates are described as "In ..." rather than "Just now".
   ///
   /// Example:
   /// ```dart
@@ -55,50 +56,63 @@ extension DateTimeExtension on DateTime {
   /// final agingString = pastDate.cDateToAging();
   /// print(agingString); // Output: "1 year ago"
   /// ```
-  String cDateToAging() {
-    final now = DateTime.now();
-    final difference = now.difference(this);
+  String cDateToAging() => _dateToAging(this);
+}
 
-    if (difference.inDays > 365) {
-      final years = difference.inDays ~/ 365;
-      return Intl.plural(
-        years,
-        zero: 'No years ago',
-        one: '1 year ago',
-        other: '$years years ago',
-      );
-    } else if (difference.inDays > 30) {
-      final months = difference.inDays ~/ 30;
-      return Intl.plural(
-        months,
-        zero: 'No months ago',
-        one: '1 month ago',
-        other: '$months months ago',
-      );
-    } else if (difference.inDays > 0) {
-      return Intl.plural(
-        difference.inDays,
-        zero: 'Today',
-        one: '1 day ago',
-        other: '${difference.inDays} days ago',
-      );
-    } else if (difference.inHours > 0) {
-      return Intl.plural(
-        difference.inHours,
-        zero: 'Just now',
-        one: '1 hour ago',
-        other: '${difference.inHours} hours ago',
-      );
-    } else if (difference.inMinutes > 0) {
-      return Intl.plural(
-        difference.inMinutes,
-        zero: 'Just now',
-        one: '1 minute ago',
-        other: '${difference.inMinutes} minutes ago',
-      );
-    } else {
-      return 'Just now';
-    }
+/// Shared human-readable aging logic used by both [DateTimeExtension] and
+/// [StringDateExtension].
+///
+/// Boundaries use `>= 365` days for years and `>= 30` days for months to avoid
+/// off-by-one errors at the exact boundaries. Future dates are described with
+/// an "In ..." prefix instead of falling through to "Just now".
+String _dateToAging(DateTime dateTime) {
+  final now = DateTime.now();
+  final difference = now.difference(dateTime);
+  final isFuture = difference.isNegative;
+
+  final absDays = difference.inDays.abs();
+  final absHours = difference.inHours.abs();
+  final absMinutes = difference.inMinutes.abs();
+
+  if (absDays >= 365) {
+    final years = absDays ~/ 365;
+    return Intl.plural(
+      years,
+      zero: isFuture ? 'In 0 years' : 'No years ago',
+      one: isFuture ? 'In 1 year' : '1 year ago',
+      other: isFuture ? 'In $years years' : '$years years ago',
+    );
+  } else if (absDays >= 30) {
+    final months = absDays ~/ 30;
+    return Intl.plural(
+      months,
+      zero: isFuture ? 'In 0 months' : 'No months ago',
+      one: isFuture ? 'In 1 month' : '1 month ago',
+      other: isFuture ? 'In $months months' : '$months months ago',
+    );
+  } else if (absDays > 0) {
+    return Intl.plural(
+      absDays,
+      zero: 'Today',
+      one: isFuture ? 'In 1 day' : '1 day ago',
+      other: isFuture ? 'In $absDays days' : '$absDays days ago',
+    );
+  } else if (absHours > 0) {
+    return Intl.plural(
+      absHours,
+      zero: 'Just now',
+      one: isFuture ? 'In 1 hour' : '1 hour ago',
+      other: isFuture ? 'In $absHours hours' : '$absHours hours ago',
+    );
+  } else if (absMinutes > 0) {
+    return Intl.plural(
+      absMinutes,
+      zero: 'Just now',
+      one: isFuture ? 'In 1 minute' : '1 minute ago',
+      other: isFuture ? 'In $absMinutes minutes' : '$absMinutes minutes ago',
+    );
+  } else {
+    return 'Just now';
   }
 }
 
@@ -155,7 +169,9 @@ extension StringDateExtension on String {
 
   /// Converts a date string into a human-readable aging format.
   ///
-  /// Returns a human-readable aging description of the date string.
+  /// Returns a human-readable aging description of the date string. Future dates
+  /// are described with an "In ..." prefix. Returns the original string when the
+  /// string cannot be parsed as a date.
   ///
   /// Example:
   ///
@@ -166,49 +182,7 @@ extension StringDateExtension on String {
   /// ```
   String cDateToAging() {
     try {
-      final now = DateTime.now();
-      final difference = now.difference(DateTime.parse(this));
-
-      if (difference.inDays > 365) {
-        final years = difference.inDays ~/ 365;
-        return Intl.plural(
-          years,
-          zero: 'No years ago',
-          one: '1 year ago',
-          other: '$years years ago',
-        );
-      } else if (difference.inDays > 30) {
-        final months = difference.inDays ~/ 30;
-        return Intl.plural(
-          months,
-          zero: 'No months ago',
-          one: '1 month ago',
-          other: '$months months ago',
-        );
-      } else if (difference.inDays > 0) {
-        return Intl.plural(
-          difference.inDays,
-          zero: 'Today',
-          one: '1 day ago',
-          other: '${difference.inDays} days ago',
-        );
-      } else if (difference.inHours > 0) {
-        return Intl.plural(
-          difference.inHours,
-          zero: 'Just now',
-          one: '1 hour ago',
-          other: '${difference.inHours} hours ago',
-        );
-      } else if (difference.inMinutes > 0) {
-        return Intl.plural(
-          difference.inMinutes,
-          zero: 'Just now',
-          one: '1 minute ago',
-          other: '${difference.inMinutes} minutes ago',
-        );
-      } else {
-        return 'Just now';
-      }
+      return DateTime.parse(this).cDateToAging();
     } catch (e) {
       return this;
     }

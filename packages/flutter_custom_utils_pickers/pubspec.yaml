@@ -1,0 +1,37 @@
+name: flutter_custom_utils_pickers
+description: Flutter utilities for picking and cropping images (depends on file_picker and crop_image).
+version: 0.5.0
+homepage: https://repad.dev
+repository: https://github.com/Essentialutils/flutter_custom_utils
+issue_tracker: https://github.com/Essentialutils/flutter_custom_utils/issues
+documentation: https://pub.dev/documentation/flutter_custom_utils_pickers/latest/
+publish_to: none
+topics:
+  - flutter
+  - dart
+  - utils
+  - extensions
+  - file-picker
+  - image-crop
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  crop_image: ^1.0.17
+  file_picker: ^11.0.3
+  flutter:
+    sdk: flutter
+  flutter_custom_utils:
+    path: ../..
+  flutter_web_plugins:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

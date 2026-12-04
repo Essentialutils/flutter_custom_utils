@@ -1,0 +1,11 @@
+# Files excluded from the published package.
+#
+# Pub uses this file instead of .gitignore when deciding what to publish.
+# Keep generated, tooling, and repository-only files out of the archive.
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.widget_preview/
+.github/
+plan.md

@@ -3,13 +3,13 @@ include: package:flutter_lints/flutter.yaml
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
 analyzer:
-  strong-mode:
-    implicit-casts: true 
   errors: 
     file_names: error 
     package_names: error 
     avoid_relative_lib_imports: error 
     always_use_package_imports: error 
+  exclude:
+    - build/**
 linter:
   rules:
     avoid_print: true 

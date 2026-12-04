@@ -45,13 +45,22 @@ extension StringCasingExtension on String {
   static bool cIsNull(dynamic value) => value == null;
 
   ///
+  /// Checks if the string contains only digits (`0`-`9`).
+  ///
+  /// Signs, decimal points, and whitespace are not accepted. Use
+  /// [cIsNumeric] for integer or double values.
+  ///
+  bool get cIsDigit => RegExp(r'^[0-9]+$').hasMatch(this);
+
+  ///
   /// Checks if the string represents an integer or a double.
   ///
-  bool get cIsDigit {
-    if (cIsNull(this)) {
-      return false;
-    }
-    return num.tryParse(this) is num;
+  /// Signed values (`-12`) and exponent notation (`1e3`) are accepted.
+  /// Non-finite values such as `NaN` and `Infinity` are rejected.
+  ///
+  bool get cIsNumeric {
+    final value = num.tryParse(this);
+    return value != null && (value is! double || value.isFinite);
   }
 
   ///
@@ -72,23 +81,29 @@ extension StringCasingExtension on String {
   }
 
   ///
-  /// Checks if the string is a 10-digit Indian phone number.
+  /// Checks if the string is a valid 10-digit Indian mobile number.
   ///
-  bool get cIsPhoneIND {
-    return (this).length == 10 && (this).cIsDigit;
-  }
+  /// Indian mobile numbers start with a digit from `6` to `9`.
+  ///
+  bool get cIsPhoneIND => RegExp(r'^[6-9][0-9]{9}$').hasMatch(this);
 
   ///
-  /// Converts certain string values ('true', 'false', '1', '0') to a boolean.
+  /// Converts `'true'`, `'1'`, `'false'`, and `'0'` to a boolean.
+  ///
+  /// Matching is case-insensitive and ignores surrounding whitespace. Throws a
+  /// [FormatException] for any other value.
   ///
   bool get cToBoolean {
-    if ((this).toLowerCase() == 'true' || (this).toLowerCase() == '1') {
-      return true;
+    switch (trim().toLowerCase()) {
+      case 'true':
+      case '1':
+        return true;
+      case 'false':
+      case '0':
+        return false;
+      default:
+        throw FormatException('cToBoolean value is: $this');
     }
-    if ((this).toLowerCase() == 'false' || (this).toLowerCase() == '0') {
-      return false;
-    }
-    throw ('cToBoolean value is : $this');
   }
 
   ///
@@ -148,17 +163,24 @@ extension StringCasingExtension on String {
 }
 
 ///
-/// Converts a map to a URL-encoded string.
+/// Converts a map to a URL-encoded string suitable for a request body with
+/// `Content-Type: application/x-www-form-urlencoded`.
 ///
-/// Content-Type: 'application/x-www-form-urlencoded'
+/// Keys and values are encoded with [Uri.encodeQueryComponent], so spaces
+/// become `+` and reserved characters such as `&` and `=` are escaped.
+///
+/// ```dart
+/// cFormUrlEncode({'name': 'Jane Doe', 'city': 'New York'});
+/// // name=Jane+Doe&city=New+York
+/// ```
 ///
 String cFormUrlEncode(Map<String, String> data) {
-  var st = '';
-  data.forEach((key, value) {
-    st += (st != '') ? '&$key=$value' : '$key=$value';
-    return;
-  });
-  return st;
+  return data.entries
+      .map(
+        (entry) => '${Uri.encodeQueryComponent(entry.key)}='
+            '${Uri.encodeQueryComponent(entry.value)}',
+      )
+      .join('&');
 }
 
 ///

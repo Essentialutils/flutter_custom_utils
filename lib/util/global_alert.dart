@@ -1,24 +1,29 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_custom_utils/flutter_custom_utils.dart';
+import 'package:flutter_custom_utils/util/context_utils.dart';
+import 'package:flutter_custom_utils/util/widget_utils.dart';
 
-OverlayEntry? cAlertOverlayEntry;
+_AlwaysOnTopAlert? _activeAlert;
 
+/// Shows a modal, always-on-top alert over the current [Overlay].
+///
+/// Only one alert is shown at a time; showing a new one closes the previous.
+/// Use [cCloseAlwaysOnTopAlert] to dismiss it. The alert is themed from the
+/// ambient [Theme], so it adapts to light and dark mode.
 void cShowAlwaysOnTopAlert({
   required BuildContext context,
   required String message,
   String? title,
+  VoidCallback? ok,
   String? okText,
-  Function()? ok,
+  VoidCallback? cancel,
   String? cancelText,
-  Function()? cancel,
   double width = 400,
 }) {
-  if (cAlertOverlayEntry != null) {
-    // If an alert is already being shown, remove it first
-    cAlertOverlayEntry!.remove();
-  }
+  // If an alert is already being shown, remove it first.
+  cCloseAlwaysOnTopAlert();
 
-  cAlertOverlayEntry = OverlayEntry(
+  final overlay = Overlay.of(context);
+  final entry = OverlayEntry(
     builder: (context) => TopAlert(
       message: message,
       title: title,
@@ -30,21 +35,45 @@ void cShowAlwaysOnTopAlert({
     ),
   );
 
-  // Insert the overlay entry into the overlay
-  Overlay.of(context).insert(cAlertOverlayEntry!);
+  final handle = _AlwaysOnTopAlert(overlay: overlay, entry: entry);
+  _activeAlert = handle;
+  overlay.insert(entry);
 }
 
+/// Closes the currently shown always-on-top alert, if any.
 void cCloseAlwaysOnTopAlert() {
-  cAlertOverlayEntry?.remove();
-  cAlertOverlayEntry = null;
+  _activeAlert?.close();
+  _activeAlert = null;
+}
+
+/// Owns an [OverlayEntry] and removes it exactly once, guarding against the
+/// overlay already being disposed.
+class _AlwaysOnTopAlert {
+  _AlwaysOnTopAlert({required this.overlay, required this.entry});
+
+  final OverlayState overlay;
+  final OverlayEntry entry;
+  bool _closed = false;
+
+  void close() {
+    if (_closed) {
+      return;
+    }
+    _closed = true;
+    if (overlay.mounted) {
+      entry.remove();
+    } else {
+      entry.dispose();
+    }
+  }
 }
 
 class TopAlert extends StatefulWidget {
   final String? title;
   final String message;
-  final Function()? ok;
+  final VoidCallback? ok;
   final String? okText;
-  final Function()? cancel;
+  final VoidCallback? cancel;
   final String? cancelText;
   final double width;
   const TopAlert({
@@ -59,12 +88,14 @@ class TopAlert extends StatefulWidget {
   });
 
   @override
-  State<TopAlert> createState() => TopAlertState();
+  State<TopAlert> createState() => _TopAlertState();
 }
 
-class TopAlertState extends State<TopAlert> {
+class _TopAlertState extends State<TopAlert> {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     return Center(
       child: Material(
         color: Colors.transparent,
@@ -73,9 +104,9 @@ class TopAlertState extends State<TopAlert> {
             maxWidth: context.cIsTablet ? widget.width : context.cWidth - 50,
             maxHeight: context.cHeight - 50,
           ),
-          padding: EdgeInsets.all(20),
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: colorScheme.surface,
             borderRadius: BorderRadius.circular(10),
             boxShadow: const [
               BoxShadow(
@@ -92,16 +123,14 @@ class TopAlertState extends State<TopAlert> {
               if (widget.title != null)
                 Text(
                   widget.title ?? '',
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: Colors.black,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: colorScheme.onSurface,
                   ),
                 ),
               Text(
                 widget.message,
-                style: TextStyle(
-                  fontSize: 18,
-                  color: Colors.black,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: colorScheme.onSurface,
                 ),
               ).cPadOnly(t: 10),
               Row(
@@ -109,23 +138,13 @@ class TopAlertState extends State<TopAlert> {
                 children: [
                   if (widget.cancel != null)
                     OutlinedButton(
-                      onPressed: () {
-                        widget.cancel?.call();
-                      },
-                      child: Text(
-                        widget.cancelText ?? 'Cancel',
-                        style: TextStyle(fontSize: 18),
-                      ),
+                      onPressed: widget.cancel,
+                      child: Text(widget.cancelText ?? 'Cancel'),
                     ).cPadOnly(r: 5),
                   if (widget.ok != null)
                     OutlinedButton(
-                      onPressed: () {
-                        widget.ok?.call();
-                      },
-                      child: Text(
-                        widget.okText ?? 'OK',
-                        style: TextStyle(fontSize: 18),
-                      ),
+                      onPressed: widget.ok,
+                      child: Text(widget.okText ?? 'OK'),
                     ).cPadOnly(r: 5),
                 ],
               ).cAlignment(Alignment.bottomRight).cPadOnly(t: 10),

@@ -1,0 +1,167 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-and-test:
+    name: Analyze & test (main)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze
+        # Info-level issues are tracked in plan.md. Keep warnings and errors fatal.
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run tests
+        run: flutter test
+
+  pickers:
+    name: Analyze & test (pickers)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+        working-directory: packages/flutter_custom_utils_pickers
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+        working-directory: packages/flutter_custom_utils_pickers
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+        working-directory: packages/flutter_custom_utils_pickers
+
+      - name: Run tests
+        run: flutter test
+        working-directory: packages/flutter_custom_utils_pickers
+
+  device-info:
+    name: Analyze & test (device_info)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+        working-directory: packages/flutter_custom_utils_device_info
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+        working-directory: packages/flutter_custom_utils_device_info
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+        working-directory: packages/flutter_custom_utils_device_info
+
+      - name: Run tests
+        run: flutter test
+        working-directory: packages/flutter_custom_utils_device_info
+
+  example:
+    name: Example app
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+        working-directory: example
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+        working-directory: example
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+        working-directory: example
+
+      - name: Run tests
+        run: flutter test
+        working-directory: example
+
+      - name: Build web
+        run: flutter build web --release
+        working-directory: example
+
+  publish-dry-run:
+    name: Publish dry-run
+    runs-on: ubuntu-latest
+    needs: [analyze-and-test, pickers, device-info, example]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies (main)
+        run: flutter pub get
+
+      - name: Validate main package
+        run: dart pub publish --dry-run
+
+      - name: Install dependencies (pickers)
+        run: flutter pub get
+        working-directory: packages/flutter_custom_utils_pickers
+
+      - name: Validate pickers package
+        run: dart pub publish --dry-run
+        working-directory: packages/flutter_custom_utils_pickers
+
+      - name: Install dependencies (device_info)
+        run: flutter pub get
+        working-directory: packages/flutter_custom_utils_device_info
+
+      - name: Validate device_info package
+        run: dart pub publish --dry-run
+        working-directory: packages/flutter_custom_utils_device_info

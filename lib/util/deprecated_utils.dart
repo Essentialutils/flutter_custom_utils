@@ -1,6 +1,6 @@
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_custom_utils/flutter_custom_utils.dart';
+import 'package:flutter_custom_utils/util/context_utils.dart';
+import 'package:flutter_custom_utils/util/utils.dart';
 
 const _defaultText =
     '. The existing approach is no longer being supported, and all future updates can now be found through the new method.';
@@ -57,33 +57,6 @@ String buildString(void Function(StringBuffer sb) builderAction) {
   final buffer = StringBuffer();
   builderAction(buffer);
   return buffer.toString();
-}
-
-//────────────────────────────── string_utils end ──────────────────────────────
-@Deprecated('use cGetDeviceId()$_defaultText')
-Future<String> getDeviceId() async {
-  var deviceInfo = DeviceInfoPlugin();
-  if (cIsIOS) {
-    var iosDeviceInfo = await deviceInfo.iosInfo;
-    return iosDeviceInfo.identifierForVendor ?? 'ios Error';
-  } else if (cIsAndroid) {
-    var androidDeviceInfo = await deviceInfo.androidInfo;
-    return androidDeviceInfo.id;
-  } else if (cIsWindows) {
-    var windowsDeviceInfo = await deviceInfo.windowsInfo;
-    return windowsDeviceInfo.deviceId;
-  } else if (cIsLinux) {
-    var linuxDeviceInfo = await deviceInfo.linuxInfo;
-    return linuxDeviceInfo.id;
-  } else if (cIsWeb) {
-    var webDeviceInfo = await deviceInfo.webBrowserInfo;
-    return "${webDeviceInfo.vendor ?? ' <=> '} : ${webDeviceInfo.userAgent ?? ' <=> '} : ${webDeviceInfo.hardwareConcurrency ?? ' <=> '}";
-  } else if (cIsMacOS) {
-    var macDeviceInfo = await deviceInfo.macOsInfo;
-    return macDeviceInfo.systemGUID ?? 'mac os error';
-  } else {
-    return 'Unfortunately, the current platform is not compatible.';
-  }
 }
 
 //───────────────────────────────── utils end ──────────────────────────────────

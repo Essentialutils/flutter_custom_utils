@@ -13,7 +13,7 @@ extension CustomDurationUtils on Duration {
   ///   });
   /// }
   /// ```
-  Future cDelay([FutureOr Function()? callback]) async =>
+  Future<void> cDelay([FutureOr Function()? callback]) async =>
       Future.delayed(this, callback);
 }
 
@@ -29,7 +29,7 @@ extension CustomNumUtils on num {
   ///   });
   /// }
   /// ```
-  Future cDelay([FutureOr Function()? callback]) async => Future.delayed(
+  Future<void> cDelay([FutureOr Function()? callback]) async => Future.delayed(
         Duration(
           milliseconds: (this * 1000).round(),
         ),

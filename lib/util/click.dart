@@ -27,16 +27,16 @@ class CClick extends StatelessWidget {
   ///
   /// The boolean parameter indicates whether the pointer is hovering (true)
   /// or not hovering (false) over the widget.
-  final Function(bool)? onHover;
+  final ValueChanged<bool>? onHover;
 
   /// Called when the widget is tapped.
-  final Function()? onTap;
+  final VoidCallback? onTap;
 
   /// Called when the widget is double tapped.
-  final Function()? onDoubleTap;
+  final VoidCallback? onDoubleTap;
 
   /// Called when the widget is long-pressed.
-  final Function()? onLongPress;
+  final VoidCallback? onLongPress;
 
   /// The mouse cursor to be used when hovering over the widget.
   ///
@@ -70,12 +70,6 @@ class CClick extends StatelessWidget {
         onTap: onTap,
         onDoubleTap: onDoubleTap,
         onLongPress: onLongPress,
-        onTapDown: (v) {
-          onHover?.call(false);
-        },
-        onTapUp: (v) {
-          onHover?.call(true);
-        },
         child: child,
       ),
     );

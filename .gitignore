@@ -27,4 +27,8 @@
 .dart_tool/
 .packages
 build/
+.flutter-plugins
 .flutter-plugins-dependencies
+# Widget Preview related
+.widget_preview/
+/plan.md

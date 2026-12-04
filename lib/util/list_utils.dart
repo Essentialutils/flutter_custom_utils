@@ -1,12 +1,16 @@
 import 'dart:math';
 
 /// An extension on the `List` class to provide additional functionality.
-extension ListExtension on List {
+extension ListExtension<T> on List<T> {
   ///
   /// Select a random item from the list.
   ///
-  /// Returns a random item from the list using the [Random] class.
-  Object get cRandomSelect => this[Random().nextInt((this).length)];
+  /// Returns a random item from the list using the [Random] class, or `null`
+  /// when the list is empty.
+  T? get cRandomSelect {
+    if (isEmpty) return null;
+    return this[Random().nextInt(length)];
+  }
 }
 
 /// An extension on the `Iterable` class to provide additional functionality.

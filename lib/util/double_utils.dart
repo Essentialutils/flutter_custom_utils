@@ -48,6 +48,9 @@ String cGetOffer({
   suffix = ' %',
   prefix = '',
 }) {
+  if (ordinalPrice == 0) {
+    return '${prefix}0$suffix';
+  }
   var data = ((ordinalPrice - offerPrice) / ordinalPrice) * 100;
   if (round) {
     return '$prefix${(data).round()}$suffix';
