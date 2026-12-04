@@ -6,7 +6,36 @@
 [![Likes](https://img.shields.io/pub/likes/flutter_custom_utils?logo=dart&logoColor=00b9fc)](https://pub.dev/packages/flutter_custom_utils)
 [![Platforms](https://badgen.net/pub/flutter-platform/flutter_custom_utils)](https://pub.dev/packages/flutter_custom_utils)
 
+# flutter_custom_utils
+
+A comprehensive collection of Flutter & Dart utilities — extensions and helpers for strings, colors, dates, grids, widgets, lists, device info, file picking, and more.
+
 > **Note:** This library works seamlessly across all platforms (Android, iOS, Windows, Linux, macOS, Web, Fuchsia) with no additional configuration.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Installation](#installation)
+- [Quick Reference](#quick-reference)
+- [String Utilities](#string-utilities)
+- [Color Utilities](#color-utilities)
+- [Date & Time Utilities](#date--time-utilities)
+- [Duration Utilities](#duration-utilities)
+- [Grid Utilities](#grid-utilities)
+- [Widget Extensions](#widget-extensions)
+- [Context Extensions](#context-extensions-mediaquery--theme)
+- [List Utilities](#list-utilities)
+- [Double Utilities](#double-utilities)
+- [ID Generation](#id-generation)
+- [Platform Detection](#platform-detection)
+- [Web URL Strategy](#web-url-strategy)
+- [Global Overlay Alert](#global-overlay-alert)
+- [Click Wrapper (CClick)](#click-wrapper-cclick)
+- [Logging](#logging)
+- [Sub-packages](#sub-package-flutter_custom_utils_pickers)
+- [Deprecated APIs](#deprecated-apis)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
@@ -452,6 +481,16 @@ The following are kept for backward compatibility but will be removed in a futur
 | `CHColor.fromHex` | `'#hex'.cToColor()` |
 | `CHColor.toHex` | `color.cToHex()` |
 | `getDeviceId` | `cGetDeviceId` |
+
+## Contributing
+
+Contributions are welcome! Please open an issue or pull request on [GitHub](https://github.com/Essentialutils/flutter_custom_utils).
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/my-feature`)
+3. Commit your changes (`git commit -m "Add my feature"`)
+4. Push to the branch (`git push origin feature/my-feature`)
+5. Open a Pull Request
 
 ---
 

@@ -14,6 +14,8 @@ dependencies:
     path: ../
   flutter_custom_utils_device_info:
     path: ../packages/flutter_custom_utils_device_info
+  flutter_custom_utils_pickers:
+    path: ../packages/flutter_custom_utils_pickers
 
 dev_dependencies:
   flutter_test:

@@ -2,7 +2,7 @@
 
 ## Workflow rules (mandatory)
 - Never touch git (commit, push, branch, merge, rebase, etc.) without explicit user permission. Reading git history is always allowed.
-- Always plan first: create/update `plan.md`, list tasks, then execute one by one. Ask user permission before starting each next task. Remove a task from plan.md once completed and verified.
+- ALWAYS PLAN FIRST (no exceptions): Before making ANY code or file change, you MUST create or update `plan.md` at the repository root, listing all tasks. Do NOT edit any other file until `plan.md` exists and contains the task list. Then execute tasks one by one. Ask user permission before starting each next task. Remove a task from plan.md once completed and verified.
 - After completing a task, run tests/analysis and confirm nothing broke before reporting done.
 - For major changes to features/methods: deprecate the old (use `@Deprecated` with guidance) and create a new one; choose deprecation approach based on change type.
 - Never add a co-author tag to commit messages.
