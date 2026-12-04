@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   group('cGetDeviceId', () {
-    test('returns a non-empty string or throws MissingPluginException', () async {
+    test('returns a non-empty string or throws MissingPluginException',
+        () async {
       try {
         final deviceId = await cGetDeviceId();
         expect(deviceId, isNotEmpty);
