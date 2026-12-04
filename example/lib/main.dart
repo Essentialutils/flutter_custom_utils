@@ -108,8 +108,7 @@ class _HomePageState extends State<HomePage> {
 
   void _generateUniqueId() {
     setState(
-      () => _uniqueId =
-          'with stamp: ${ID(1).getUniqueID(8)}\n'
+      () => _uniqueId = 'with stamp: ${ID(1).getUniqueID(8)}\n'
           'no stamp: ${ID(1).getUniqueID(8, false)}',
     );
   }
@@ -139,9 +138,9 @@ class _HomePageState extends State<HomePage> {
       title: Text(_cropDisable ? 'Pick an image' : 'Pick and crop an image'),
       aspectRatio: _aspectRatio,
       allowedExtensions: _allowedExtensions,
-      maxFileSizeInBytes: _maxFileSizeMb <= 0 ? null : _maxFileSizeMb * oneBytes,
-      maxImageDimension:
-          _maxImageDimension <= 0 ? null : _maxImageDimension,
+      maxFileSizeInBytes:
+          _maxFileSizeMb <= 0 ? null : _maxFileSizeMb * oneBytes,
+      maxImageDimension: _maxImageDimension <= 0 ? null : _maxImageDimension,
       okButton: (data, fileName) {
         Navigator.of(context).pop();
         if (!mounted) return;
@@ -240,15 +239,18 @@ class _HomePageState extends State<HomePage> {
                   _InfoRow('cIsLowerCase', 'abc'.cIsLowerCase.toString()),
                   _InfoRow('cIsAllCap', 'ABC'.cIsAllCap.toString()),
                   _InfoRow('cReverse', 'Flutter'.cReverse),
-                  _InfoRow('cIsNull(null)', StringCasingExtension.cIsNull(null).toString()),
+                  _InfoRow('cIsNull(null)',
+                      StringCasingExtension.cIsNull(null).toString()),
                   _InfoRow('cIsDigit', '12345'.cIsDigit.toString()),
                   _InfoRow('cIsNumeric', '1e3'.cIsNumeric.toString()),
                   _InfoRow('cIsEmail', 'dev@example.com'.cIsEmail.toString()),
-                  _InfoRow('cIsAlphabetOnly', 'abc123'.cIsAlphabetOnly.toString()),
+                  _InfoRow(
+                      'cIsAlphabetOnly', 'abc123'.cIsAlphabetOnly.toString()),
                   _InfoRow('cIsPhoneIND', '9876543210'.cIsPhoneIND.toString()),
                   _InfoRow('cToBoolean', 'TRUE'.cToBoolean.toString()),
                   _InfoRow('cIsURL', 'https://repad.dev'.cIsURL.toString()),
-                  _InfoRow('cIsPhoneNumber', '+91 9876543210'.cIsPhoneNumber.toString()),
+                  _InfoRow('cIsPhoneNumber',
+                      '+91 9876543210'.cIsPhoneNumber.toString()),
                   _InfoRow('cToCurrencyIND', '1234.5'.cToCurrencyIND),
                   _InfoRow(
                     'cToCurrency(symbol: \$)',
@@ -315,7 +317,8 @@ class _HomePageState extends State<HomePage> {
                   _InfoRow('cIsDarkMode', context.cIsDarkMode.toString()),
                   _InfoRow('cDevicePixelRatio',
                       context.cDevicePixelRatio.toString()),
-                  _InfoRow('cIconColor', context.cIconColor?.cToHex() ?? 'null'),
+                  _InfoRow(
+                      'cIconColor', context.cIconColor?.cToHex() ?? 'null'),
                 ],
               ),
 
@@ -464,27 +467,33 @@ class _HomePageState extends State<HomePage> {
                   const SizedBox(height: 4),
                   Container(
                     color: Colors.indigo,
-                    child: const Text('padded', style: TextStyle(color: Colors.white)).cPadAll(8),
+                    child: const Text('padded',
+                            style: TextStyle(color: Colors.white))
+                        .cPadAll(8),
                   ),
                   const SizedBox(height: 8),
                   const Text('cPadSymmetric(h: 16, v: 8)'),
                   Container(
                     color: Colors.indigo,
-                    child: const Text('sym', style: TextStyle(color: Colors.white))
-                        .cPadSymmetric(h: 16, v: 8),
+                    child:
+                        const Text('sym', style: TextStyle(color: Colors.white))
+                            .cPadSymmetric(h: 16, v: 8),
                   ),
                   const SizedBox(height: 8),
                   const Text('cPadOnly(t: 12, l: 24)'),
                   Container(
                     color: Colors.indigo,
-                    child: const Text('only', style: TextStyle(color: Colors.white))
+                    child: const Text('only',
+                            style: TextStyle(color: Colors.white))
                         .cPadOnly(t: 12, l: 24),
                   ),
                   const SizedBox(height: 8),
                   const Text('cMargAll(8) around a box'),
                   Container(
                     color: Colors.teal,
-                    child: const Text('margin', style: TextStyle(color: Colors.white)).cMargAll(8),
+                    child: const Text('margin',
+                            style: TextStyle(color: Colors.white))
+                        .cMargAll(8),
                   ),
                   const SizedBox(height: 8),
                   const Text('cClipAll / Horizontal / Vertical / Only'),
@@ -528,7 +537,8 @@ class _HomePageState extends State<HomePage> {
                     value: _absorb,
                     onChanged: (v) => setState(() => _absorb = v),
                   ),
-                  const Text('Absorbing pointer events blocks the button below.')
+                  const Text(
+                          'Absorbing pointer events blocks the button below.')
                       .cAbsorb(_absorb),
                   FilledButton(
                     onPressed: () => setState(() => _tapCount++),
@@ -569,8 +579,8 @@ class _HomePageState extends State<HomePage> {
                   const Text('cAlignment(centerRight)'),
                   SizedBox(
                     height: 40,
-                    child: const Text('right')
-                        .cAlignment(Alignment.centerRight),
+                    child:
+                        const Text('right').cAlignment(Alignment.centerRight),
                   ),
                   const SizedBox(height: 8),
                   const Text('cPosition inside a Stack'),
@@ -588,8 +598,8 @@ class _HomePageState extends State<HomePage> {
                         ),
                         Container(
                           color: Colors.teal,
-                          child: const Text('bottom-right')
-                              .cPosition(b: 8, r: 8),
+                          child:
+                              const Text('bottom-right').cPosition(b: 8, r: 8),
                         ),
                       ],
                     ),
@@ -637,12 +647,12 @@ class _HomePageState extends State<HomePage> {
                     child: const Text('banner demo')
                         .cAlignment(Alignment.center)
                         .cBanner(
-                      disable: false,
-                      location: BannerLocation.topStart,
-                      message: 'BANNER',
-                      color: Colors.amber,
-                      radius: 8,
-                    ),
+                          disable: false,
+                          location: BannerLocation.topStart,
+                          message: 'BANNER',
+                          color: Colors.amber,
+                          radius: 8,
+                        ),
                   ),
                   const SizedBox(height: 8),
                   const Text('cToSliver (inside a scroll view)'),
@@ -658,8 +668,7 @@ class _HomePageState extends State<HomePage> {
                             child: const Text('sliver item'),
                           ),
                         ),
-                        const Text('regular widget via cToSliver')
-                            .cToSliver,
+                        const Text('regular widget via cToSliver').cToSliver,
                       ],
                     ),
                   ),
@@ -754,15 +763,13 @@ class _HomePageState extends State<HomePage> {
                     onTap: () => setState(() => _tapCount++),
                     onDoubleTap: () => setState(() => _doubleTapCount++),
                     onLongPress: () => setState(() => _longPressCount++),
-                    onHover: (hovering) =>
-                        setState(() => _hovering = hovering),
+                    onHover: (hovering) => setState(() => _hovering = hovering),
                     cursor: SystemMouseCursors.grab,
                     child: Container(
                       height: 110,
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        color:
-                            Theme.of(context).colorScheme.primaryContainer,
+                        color: Theme.of(context).colorScheme.primaryContainer,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Center(
