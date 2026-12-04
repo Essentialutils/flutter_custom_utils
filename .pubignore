@@ -9,3 +9,5 @@ build/
 .widget_preview/
 .github/
 plan.md
+packages/
+example/
