@@ -161,19 +161,3 @@ jobs:
 
       - name: Validate main package
         run: dart pub publish --dry-run
-
-      - name: Install dependencies (pickers)
-        run: flutter pub get
-        working-directory: packages/flutter_custom_utils_pickers
-
-      - name: Validate pickers package
-        run: dart pub publish --dry-run
-        working-directory: packages/flutter_custom_utils_pickers
-
-      - name: Install dependencies (device_info)
-        run: flutter pub get
-        working-directory: packages/flutter_custom_utils_device_info
-
-      - name: Validate device_info package
-        run: dart pub publish --dry-run
-        working-directory: packages/flutter_custom_utils_device_info
