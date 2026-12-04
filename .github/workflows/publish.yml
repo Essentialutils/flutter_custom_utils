@@ -15,19 +15,3 @@ jobs:
     permissions:
       id-token: write
     uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
-
-  publish-pickers:
-    name: Publish pickers package
-    permissions:
-      id-token: write
-    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
-    with:
-      working-directory: packages/flutter_custom_utils_pickers
-
-  publish-device-info:
-    name: Publish device_info package
-    permissions:
-      id-token: write
-    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
-    with:
-      working-directory: packages/flutter_custom_utils_device_info
