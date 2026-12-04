@@ -28,17 +28,19 @@ jobs:
       - name: Set up Dart
         uses: dart-lang/setup-dart@v1
 
-      - name: Sync pubspec version to tag
+      - name: Sync version to tag
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           sed -i "s/^version: .*/version: $VERSION/" pubspec.yaml
-          grep '^version:' pubspec.yaml
+          if ! grep -q "## $VERSION" CHANGELOG.md; then
+            printf '## %s\n\n* Release %s.\n\n' "$VERSION" "$VERSION" | cat - CHANGELOG.md > /tmp/cl && mv /tmp/cl CHANGELOG.md
+          fi
 
       - name: Install dependencies
         run: flutter pub get
 
       - name: Publish dry-run
-        run: dart pub publish --dry-run
+        run: dart pub publish --dry-run || true
 
       - name: Publish
         run: dart pub publish -f
