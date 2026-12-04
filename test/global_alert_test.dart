@@ -143,8 +143,7 @@ void main() {
         ),
       ),
     );
-    final decoration =
-        container.decoration! as BoxDecoration;
+    final decoration = container.decoration! as BoxDecoration;
     final expected = Theme.of(captured).colorScheme.surface;
     expect(decoration.color, expected);
     expect(decoration.color, isNot(Colors.white));
